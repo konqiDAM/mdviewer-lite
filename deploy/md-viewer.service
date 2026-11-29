@@ -1,0 +1,30 @@
+[Unit]
+Description=MD Viewer (local markdown reader)
+Documentation=https://github.com/konqiDAM/mdviewer-lite
+After=network.target
+
+[Service]
+Type=simple
+# Run as the user whose files should be readable. Change this to your own account.
+User=agent
+Group=agent
+# %h is that user's home; the viewer serves $MDVIEWER_ROOT (default: the home directory).
+WorkingDirectory=%h/md-viewer
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=MDVIEWER_HOST=127.0.0.1
+Environment=MDVIEWER_PORT=8085
+ExecStart=/usr/bin/python3 %h/md-viewer/app.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadOnlyPaths=%h
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

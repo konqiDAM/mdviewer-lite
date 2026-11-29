@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.superpowers/
+.venv/
+venv/
+.env
+.DS_Store
+*.swp
+.vscode/
+.idea/
+.pytest_cache/

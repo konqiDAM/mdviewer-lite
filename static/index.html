@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD Viewer</title>
+  <link id="md-theme" rel="stylesheet" href="/static/vendor/md-dark.css">
+  <link rel="stylesheet" href="/static/vendor/highlight-dark.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand"><span class="brand-mark">MD</span> Viewer</div>
+      <input id="search" type="search" placeholder="Search plans…" autocomplete="off" spellcheck="false">
+      <nav id="tree" class="tree" aria-label="Markdown files"></nav>
+      <section class="recent" id="recent-wrap">
+        <h2>Recent</h2>
+        <ul id="recent"></ul>
+      </section>
+      <footer class="sidebar-footer">
+        <button id="theme-toggle" type="button" title="Toggle theme">☀</button>
+        <button id="download" type="button" title="Download this markdown file" disabled>⭳</button>
+        <label class="open-button" title="Open a local markdown file">
+          Open .md…
+          <input id="file-input" type="file" accept=".md,.markdown,text/markdown,text/plain" hidden>
+        </label>
+        <label class="live-label"><input id="live" type="checkbox" checked> live</label>
+      </footer>
+    </aside>
+    <main id="main">
+      <div id="dropzone" class="dropzone">
+        <div>
+          <strong>Drop a markdown file</strong>
+          <span>it stays on your device</span>
+        </div>
+      </div>
+      <article id="content" class="markdown-body"></article>
+      <aside id="toc" class="toc" aria-label="Table of contents"></aside>
+      <div id="status" class="status" role="status"></div>
+    </main>
+  </div>
+
+  <script src="/static/vendor/marked.umd.js"></script>
+  <script src="/static/vendor/purify.min.js"></script>
+  <script src="/static/vendor/highlight.min.js"></script>
+  <script src="/static/vendor/mermaid.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
