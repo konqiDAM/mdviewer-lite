@@ -72,6 +72,37 @@ The server enforces one policy — markdown only, inside the root, hidden and bl
 - A file that exists but cannot be read returns `404`, not `500` — `read()` maps `OSError` to `NotFound`.
 - `read_text(errors="replace")` is intentional: a mislabelled binary `.md` must not 500. Download also stays disabled for an empty file, because readiness is `Boolean(state.currentText)`.
 
+## After every change: commit AND push
+
+This repository is **published** at `https://github.com/konqiDAM/mdviewer-lite` (public, GPL-3.0).
+`origin` is set to the HTTPS URL, `main` tracks it, and the published history is one squashed
+commit. A local change that is not pushed does not exist for anyone else — treat "edit, test,
+commit, push" as one action, not two.
+
+```bash
+python3 -m unittest discover -s tests -t .   # must be green
+git add -A
+git commit -m "<what changed and why>"
+git push                                     # origin main
+```
+
+Rules that matter:
+
+- **Never push `local-history`.** That branch holds the pre-publication commits, which still
+  contain personal paths, the lab hostname and project names. It exists only as a local
+  reference; `git push origin main` only ever sends `main`.
+- **Never rewrite published history** (`rebase -i`, `commit --amend`, `push --force`). The
+  squash happened once, before the first push; from now on the public history is append-only.
+  Amending a commit that was already pushed requires a force-push and breaks every clone.
+- **Re-check the tree before pushing** if you touched docs, config defaults or tests:
+  `git grep -nIE "/home/[a-z]|\.fyi|192\.168\." -- . ':!static/vendor'` must be empty (the
+  only acceptable hit is a deliberate placeholder in an example).
+- **Auth:** HTTPS with the `gh` credential helper works. SSH is not authorised for this account
+  (`Permission denied (publickey)`), so do not switch the remote to `git@github.com:` unless the
+  key has been added to GitHub first.
+- **After changing Python code**, restart the local service (`sudo systemctl restart md-viewer`)
+  — the unit runs from this working tree. Static-only edits need no restart, just a browser reload.
+
 ## Reviews
 
 Before a release, and after any change to `mdviewer/paths.py` or `mdviewer/server.py`, get an
