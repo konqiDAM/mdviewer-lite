@@ -106,14 +106,15 @@ Rules that matter:
 ## Reviews
 
 Before a release, and after any change to `mdviewer/paths.py` or `mdviewer/server.py`, get an
-independent review rather than self-certifying. Two models are used here, in parallel, both
+independent review rather than self-certifying. Pick two of these models, in parallel, both
 **read-only** (no edits, no `git add/commit/push/checkout`, no service restarts) and both
 required to return an APPROVE/BLOCK verdict with `file:line` evidence:
 
 | Model | Angle |
 |---|---|
-| `opencode-go/glm-5.3` | full review: tests really exercising the code, docs claims, licensing, git-history hygiene |
-| `opencode-go/hungerg-free` | adversarial: probes the guard and the HTTP surface, assumes the code is wrong |
+| `opencode-go/deepseek-v4.1-flash#max` | best for review — full review and adversarial probes of the guard and HTTP surface, assumes the code is wrong; takes more time and will pick small things that may be out of scope |
+| `opencode-go/muse-ember-1.1#max` | good for fast review |
+| `opencode-go/hy4-flash#high` | also good for fast review |
 
 Two lessons already paid for, keep applying them:
 - **Review the history, not just `HEAD`.** `git grep` every revision; personal paths and a
